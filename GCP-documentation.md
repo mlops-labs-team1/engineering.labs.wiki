@@ -1,3 +1,5 @@
+To see how to set up your own copy of our google cloud setup see Michel Vasconcelos's amazing `infra` directory. This doc was used at the beginning to quickly get a working setup of VMs and DBs.
+
 # Compute Engine
 https://console.cloud.google.com/compute/instances?project=engineeringlab
 ## VMs

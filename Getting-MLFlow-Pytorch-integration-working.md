@@ -19,8 +19,10 @@ This is an [active issue](https://github.com/mlflow/mlflow-torchserve/pull/42) o
 * Logging large models (like a bert model!) can time out easily when uploading to bucket storage, a timeout flag needs to be added to log_models to allow for this (more than the `await_registration` flag) 
 * bert example we used only used `save_model` to save the model locally, could be made more general by using `log_model` (requires the user to set up a sql backed tracking server)
 ## MLflow specific
-* Model stages (e.g. `Production`) seem interesting at the beginning, but don’t fit well into a dockerised pipeline (as far as we see it)  
-We chose to ignore the staging and simply create an image from each trained model, choosing which one to release through release commits.
+* Model stages (e.g. `Production`) seem interesting at the beginning, but don’t fit well into a dockerised pipeline (as far as we see it).  
+We chose to ignore the staging and simply create an image from each trained model, choosing which one to release through release commits.  
+What is nice about this is that it puts more opportunity for review and auditing of go-to-production events. MLflow would allow a model to go to production with a simple click on the UI, which leaves a lot of room for user error.  
+In addition, using something like releases allows for opportunity for automation, though it seems MLflow will be adding webhooks to allow automation here.
 * Although mlflow logs latest code commit sha, there can be arbitrary changes made on top of this. This caused confusion when results from two users didn't line up even though the commit sha was the same.
 # What are the nice things we liked about the setup?
 * It's simple and straightforward to run MLflow within its default set up. This helps a lot during Experimentation when you are trying to decide the best model to your project, tune hyperparameters or proof a concept. One can easily trace back to which data or code led to a model as well. That's pretty awesome when you think that you would need to coordinate between multiple tools and files to normally achieve that.

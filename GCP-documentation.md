@@ -36,3 +36,16 @@ Password has been sent in channel.
 ## Firewall
 These dbs reject all connections by default. 
 Added a rule to allow the ip address of the mlflow-1 server
+# Archiving 
+In order to keep the project running but at minimal costs, most services were turned off at the end of the project.
+## Compute engine
+Only `mlflow-1` was kept running, should only cost 40 cents per day.  
+`compute-1` was resized to a smaller ssd, `compute-2`. This is turned off but can be turned on using GH actions.  
+`serve` gone as cloud run runs torchserve (essentially for free)
+## Storage 
+kept as it's only charged on download
+## SQL
+Turned off as it's one of the most expensive parts of the setup (~1.50 per day)
+Dumped out the database contents and moved to postgres running on the mlflow server
+## Others
+Both app-engine and cloud run are well within the free tier usage limits so can easily be left running forever
